@@ -1,0 +1,70 @@
+<mujoco model="grasp_lift_stage_gripper_v2">
+  <compiler angle="degree" coordinate="local" inertiafromgeom="true" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4"/>
+
+  <default>
+    <geom friction="1.2 0.01 0.001" density="800"
+          solref="0.01 1" solimp="0.9 0.95 0.001"
+          rgba="0.7 0.7 0.7 1"/>
+    <joint damping="2" armature="0.01"/>
+  </default>
+
+  <worldbody>
+    <light name="light" pos="0 0 1.5" dir="0 0 -1" diffuse="1 1 1"/>
+
+    <geom name="floor" type="plane" pos="0 0 0" size="1 1 0.1" rgba="0.95 0.95 0.95 1"/>
+
+    <!-- Table top at z = 0.04 -->
+    <body name="table" pos="0 0 0.02">
+      <geom name="table_geom" type="box" size="0.2 0.2 0.02" rgba="0.85 0.85 0.9 1"/>
+    </body>
+
+    <!-- 3-DoF stage -->
+    <body name="stage" pos="0 0 0" gravcomp="1">
+      <joint name="slide_x" type="slide" axis="1 0 0" range="-0.10 0.10"/>
+      <joint name="slide_y" type="slide" axis="0 1 0" range="-0.10 0.10"/>
+      <joint name="slide_z" type="slide" axis="0 0 1" range="0.00 0.25"/>
+
+      <!-- Palm -->
+      <geom name="palm" type="box" pos="0 0 0" size="0.015 0.012 0.006" rgba="0.2 0.2 0.2 1"/>
+      <site name="ee" pos="0 0 0" size="0.006" rgba="1 0 0 1"/>
+
+      <!-- Fingers moved forward in x so they don't collide with palm when closing -->
+      <!-- Base y is +/-0.04, range 0..0.04 gives strong closing authority -->
+      <!-- Finger y half-size is 0.006 so object (0.012 half-size) can be pinched -->
+      <body name="finger_left" pos="0.03 0.04 0">
+        <joint name="finger_left_slide" type="slide" axis="0 -1 0" range="0.00 0.04"/>
+        <geom name="finger_left_geom" type="box" pos="0 0 0" size="0.005 0.006 0.01" rgba="0.3 0.3 0.9 1"/>
+      </body>
+
+      <body name="finger_right" pos="0.03 -0.04 0">
+        <joint name="finger_right_slide" type="slide" axis="0 1 0" range="0.00 0.04"/>
+        <geom name="finger_right_geom" type="box" pos="0 0 0" size="0.005 0.006 0.01" rgba="0.3 0.3 0.9 1"/>
+      </body>
+    </body>
+
+    <!-- Object: cube half-size 0.012, center at 0.052 rests on table -->
+    <body name="object" pos="0 0 0.052">
+      <freejoint name="object_free"/>
+      <inertial pos="0 0 0" mass="0.20" diaginertia="4.5e-5 4.5e-5 4.5e-5"/>
+      <geom name="object_geom"
+            type="box"
+            pos="0 0 0"
+            size="0.012 0.012 0.012"
+            rgba="0.3 0.7 0.3 1"
+            friction="1 0.005 0.0001"
+            density="500"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="act_slide_x" joint="slide_x" kp="200" ctrllimited="true" ctrlrange="-0.10 0.10"/>
+    <position name="act_slide_y" joint="slide_y" kp="200" ctrllimited="true" ctrlrange="-0.10 0.10"/>
+    <position name="act_slide_z" joint="slide_z" kp="250" ctrllimited="true" ctrlrange="0.00 0.25"/>
+
+    <!-- ctrl is desired joint position in [0, 0.04] -->
+    <position name="act_finger_left"  joint="finger_left_slide"  kp="400" ctrllimited="true" ctrlrange="0.00 0.04"/>
+    <position name="act_finger_right" joint="finger_right_slide" kp="400" ctrllimited="true" ctrlrange="0.00 0.04"/>
+  </actuator>
+</mujoco>
+
