@@ -73,7 +73,7 @@ The results demonstrate the potential of transferring and adapting previously le
 
 ```bash
 git clone https://github.com/wafikwara2/Robust-RL-Robotic-Grasping.git
-cd Robust-RL-Robotic-Grasping
+cd Robust-RL-Robotic-Grasping/Robust-RL-Robotic-Grasping
 pip install -r requirements.txt
 ```
 
