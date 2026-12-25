@@ -28,6 +28,9 @@ The objective is to understand policy sensitivity to physical uncertainties and 
 ### Algorithm Comparison
 
 The trained policies were evaluated using grasping success rates, learning performance and sensitivity to changes in physical parameters.
+![Algorithm Comparison](Robust-RL-Robotic-Grasping/figures/final_eval_bars.png)
+
+*Figure 1. Grasping performance comparison of SAC, TD3 and PPO.*
 
 ### Mechanics-Aware Robustness
 
@@ -37,6 +40,13 @@ Two-dimensional parameter sweeps were conducted to investigate the combined effe
 - Damping and contact solver parameters.
 
 These experiments help identify operating conditions under which learned grasping policies remain effective or experience performance degradation.
+![Friction and Mass](Robust-RL-Robotic-Grasping/figures/heatmap_sac_friction_mass_strict.png)
+
+*Figure 2. SAC policy robustness under friction and mass variations.*
+
+![Damping and Solref](Robust-RL-Robotic-Grasping/figures/heatmap_sac_damping_solref_strict.png)
+
+*Figure 3. SAC policy robustness under contact mechanics variations.*
 
 ### Geometry Transfer
 
